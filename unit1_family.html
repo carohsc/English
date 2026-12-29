@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>英語探險：我的家人與朋友</title>
+<style>
+:root{
+  --yellow:#FFC93C;
+  --yellow-deep:#F5A700;
+  --blue:#4EC5F1;
+  --blue-deep:#1D9BD8;
+  --pink:#FF6F91;
+  --pink-deep:#E84A72;
+  --green:#6BCB77;
+  --green-deep:#3FA94E;
+  --purple:#3D2C5B;
+  --purple-soft:#7A6A9E;
+  --cream:#FFF9EC;
+  --card:#FFFFFF;
+  --lilac:#F1EBFF;
+  --shadow: 0 6px 0 rgba(61,44,91,0.15);
+  --radius: 22px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(circle at 8% 10%, rgba(255,201,60,0.25) 0, transparent 40%),
+    radial-gradient(circle at 92% 15%, rgba(78,197,241,0.25) 0, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(255,111,145,0.2) 0, transparent 45%),
+    var(--cream);
+  font-family:'Microsoft JhengHei','PingFang TC','Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;
+  color:var(--purple);
+  min-height:100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,h2,h3,.display{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif,sans-serif;}
+button{font-family:inherit; cursor:pointer;}
+::selection{background:var(--yellow);}
+
+/* ---------- HEADER ---------- */
+header.top{
+  padding:18px 16px 10px;
+  text-align:center;
+}
+.title-row{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  flex-wrap:wrap;
+}
+.title-row .mascot{font-size:38px; filter:drop-shadow(0 3px 0 rgba(0,0,0,0.08));}
+h1.display{
+  font-size:clamp(20px,5vw,30px);
+  font-weight:800;
+  color:var(--purple);
+  margin:0;
+  letter-spacing:0.5px;
+}
+.subtitle{
+  font-size:clamp(13px,3vw,15px);
+  color:var(--purple-soft);
+  margin-top:4px;
+  font-weight:500;
+}
+
+/* progress ring badge */
+.ring-badge{
+  position:relative; width:54px; height:54px; margin-left:auto;
+  flex-shrink:0;
+}
+.ring-badge svg{transform:rotate(-90deg);}
+.ring-badge .ring-bg{fill:none; stroke:#EDE6FF; stroke-width:6;}
+.ring-badge .ring-fg{fill:none; stroke:var(--pink); stroke-width:6; stroke-linecap:round; transition: stroke-dashoffset .5s ease;}
+.ring-badge .ring-label{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif;
+}
+
+/* ---------- TRAIL NAV ---------- */
+nav.trail{
+  max-width:760px; margin:14px auto 6px; padding:0 14px;
+}
+.trail-track{
+  position:relative;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:4px;
+}
+.trail-track::before{
+  content:"";
+  position:absolute; top:26px; left:8%; right:8%; height:4px;
+  background: repeating-linear-gradient(90deg, #E4D8FF 0 10px, transparent 10px 18px);
+  z-index:0; border-radius:4px;
+}
+.stage-btn{
+  position:relative; z-index:1;
+  flex:1;
+  background:none; border:none;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:4px;
+  color:var(--purple-soft);
+}
+.stage-dot{
+  width:52px; height:52px; border-radius:50%;
+  background:#fff; border:3px solid #E4D8FF;
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px;
+  box-shadow: 0 4px 0 rgba(61,44,91,0.08);
+  transition: all .18s ease;
+}
+.stage-btn .stage-name{font-size:12.5px; font-weight:700; margin-top:1px;}
+.stage-btn.active .stage-dot{
+  background: linear-gradient(160deg, var(--yellow), var(--yellow-deep));
+  border-color: var(--yellow-deep);
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 7px 0 rgba(232,158,0,0.35);
+}
+.stage-btn.active{color:var(--purple);}
+.stage-btn:nth-child(2).active .stage-dot{background:linear-gradient(160deg, var(--blue), var(--blue-deep)); border-color:var(--blue-deep); box-shadow:0 7px 0 rgba(29,155,216,.35);}
+.stage-btn:nth-child(3).active .stage-dot{background:linear-gradient(160deg, var(--pink), var(--pink-deep)); border-color:var(--pink-deep); box-shadow:0 7px 0 rgba(232,74,114,.35);}
+.stage-btn:nth-child(4).active .stage-dot{background:linear-gradient(160deg, var(--green), var(--green-deep)); border-color:var(--green-deep); box-shadow:0 7px 0 rgba(63,169,78,.35);}
+
+main{max-width:900px; margin:0 auto; padding:14px 14px 60px;}
+section.panel{display:none;}
+section.panel.active{display:block; animation: fadeUp .35s ease;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+.section-head{text-align:center; margin:6px 0 18px;}
+.section-head h2{font-size:clamp(19px,4.5vw,24px); margin:0 0 4px; font-weight:800;}
+.section-head p{margin:0; color:var(--purple-soft); font-size:14.5px;}
+
+/* ---------- LEARN CARDS ---------- */
+.card-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px,1fr));
+  gap:14px;
+}
+.flip-card{
+  perspective:1000px; height:190px;
+}
+.flip-inner{
+  position:relative; width:100%; height:100%;
+  transform-style:preserve-3d;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-face{
+  position:absolute; inset:0;
+  border-radius:var(--radius);
+  backface-visibility:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:12px; text-align:center;
+  box-shadow: var(--shadow);
+  border:3px solid rgba(255,255,255,0.6);
+}
+.flip-front{background:linear-gradient(160deg,#fff, var(--lilac));}
+.flip-front .icon{font-size:38px; margin-bottom:6px;}
+.flip-front .word{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif; font-weight:700; font-size:17px; color:var(--purple);}
+.flip-front .pos{font-size:11px; color:var(--purple-soft); background:#EDE6FF; padding:1px 8px; border-radius:10px; margin-top:4px;}
+.flip-front .tap-hint{position:absolute; bottom:8px; font-size:10.5px; color:var(--purple-soft); opacity:.75;}
+.flip-back{
+  background:linear-gradient(160deg, var(--pink), #ff8fac);
+  color:#fff; transform:rotateY(180deg);
+  gap:4px;
+}
+.flip-back .zh{font-size:17px; font-weight:900; margin-bottom:4px;}
+.flip-back .ex{font-size:12px; line-height:1.4; opacity:.97;}
+.flip-back .ex.en{font-weight:700;}
+.studied-check{
+  position:absolute; top:8px; right:8px; font-size:15px;
+  background:var(--green); color:#fff; width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; opacity:0; transform:scale(.5);
+  transition:all .25s ease; box-shadow:0 2px 0 rgba(0,0,0,0.1);
+}
+.flip-card.studied .studied-check{opacity:1; transform:scale(1);}
+.spk-btn{
+  border:none; background:rgba(255,255,255,0.9); color:var(--purple);
+  width:30px; height:30px; border-radius:50%; font-size:14px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 0 rgba(0,0,0,0.12);
+  position:absolute; top:8px; left:8px;
+}
+.flip-back .spk-btn{background:rgba(255,255,255,0.25); color:#fff;}
+.flip-back .spk-row{display:flex; gap:6px; margin-top:6px;}
+.flip-back .spk-row .spk-btn{position:static;}
+
+/* ---------- BUTTONS (generic) ---------- */
+.btn{
+  border:none; border-radius:16px; padding:12px 20px; font-weight:800;
+  font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif; font-size:15px; color:#fff;
+  box-shadow:0 5px 0 rgba(0,0,0,0.15);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,0.15);}
+.btn.yellow{background:linear-gradient(160deg,var(--yellow),var(--yellow-deep)); color:var(--purple);}
+.btn.blue{background:linear-gradient(160deg,var(--blue),var(--blue-deep));}
+.btn.pink{background:linear-gradient(160deg,var(--pink),var(--pink-deep));}
+.btn.green{background:linear-gradient(160deg,var(--green),var(--green-deep));}
+.btn.ghost{background:#fff; color:var(--purple); box-shadow:0 5px 0 #E4D8FF; border:2px solid #E4D8FF;}
+.btn:disabled{opacity:.5;}
+.btn-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;}
+
+/* ---------- PRACTICE SUBTABS ---------- */
+.subtabs{display:flex; justify-content:center; gap:10px; margin-bottom:18px; flex-wrap:wrap;}
+.subtab-btn{
+  border:2px solid #E4D8FF; background:#fff; color:var(--purple-soft);
+  padding:8px 16px; border-radius:20px; font-weight:700; font-size:13.5px;
+}
+.subtab-btn.active{background:var(--purple); color:#fff; border-color:var(--purple);}
+.practice-mode{display:none;}
+.practice-mode.active{display:block;}
+
+/* flashcard practice */
+.fc-wrap{display:flex; flex-direction:column; align-items:center; gap:16px;}
+.fc-progress{font-size:13px; color:var(--purple-soft); font-weight:700;}
+.fc-card{
+  width:100%; max-width:340px; height:230px; perspective:1200px;
+}
+.fc-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+.fc-card.flipped .fc-inner{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute; inset:0; border-radius:26px; backface-visibility:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  box-shadow: 0 8px 0 rgba(61,44,91,0.18); border:3px solid rgba(255,255,255,.7);
+  padding:16px; text-align:center;
+}
+.fc-front{background:linear-gradient(160deg,#fff,var(--lilac));}
+.fc-front .icon{font-size:52px;}
+.fc-front .word{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif; font-weight:800; font-size:23px;}
+.fc-back{background:linear-gradient(160deg, var(--blue), var(--blue-deep)); color:#fff; transform:rotateY(180deg);}
+.fc-back .zh{font-size:21px; font-weight:900;}
+.fc-back .ex{font-size:13px; line-height:1.5;}
+.fam-row{display:flex; gap:14px;}
+.fam-btn{
+  border:none; border-radius:18px; padding:12px 18px; font-weight:800; font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif;
+  font-size:14px; box-shadow:0 5px 0 rgba(0,0,0,.15); color:#fff;
+}
+.fam-btn.no{background:linear-gradient(160deg,#FF8A65,#E8622E);}
+.fam-btn.yes{background:linear-gradient(160deg,var(--green),var(--green-deep));}
+
+/* matching game */
+.match-bar{display:flex; justify-content:center; gap:22px; margin-bottom:14px; font-size:13.5px; font-weight:700; color:var(--purple-soft);}
+.match-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px;
+}
+.match-tile{
+  min-height:70px; border-radius:14px; background:#fff; border:2.5px solid #E4D8FF;
+  display:flex; align-items:center; justify-content:center; text-align:center; padding:8px;
+  font-weight:700; font-size:13.5px; color:var(--purple); box-shadow:0 4px 0 rgba(61,44,91,0.1);
+  transition: all .15s ease;
+}
+.match-tile.en{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif; font-size:14.5px;}
+.match-tile.selected{border-color:var(--yellow-deep); background:#FFF6DC; transform:translateY(-2px);}
+.match-tile.matched{background:linear-gradient(160deg,var(--green),var(--green-deep)); color:#fff; border-color:var(--green-deep); opacity:.9;}
+.match-tile.wrong{animation: shake .3s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+/* ---------- QUIZ ---------- */
+.quiz-setup{text-align:center;}
+.quiz-progress-bar{
+  height:10px; background:#EDE6FF; border-radius:10px; overflow:hidden; margin-bottom:18px;
+}
+.quiz-progress-fill{height:100%; background:linear-gradient(90deg,var(--pink),var(--yellow)); width:0%; transition:width .3s ease;}
+.quiz-q-card{
+  background:#fff; border-radius:24px; padding:26px 20px; text-align:center;
+  box-shadow:var(--shadow); border:3px solid rgba(255,255,255,.7);
+}
+.quiz-q-label{font-size:12.5px; color:var(--purple-soft); font-weight:700; margin-bottom:6px;}
+.quiz-q-text{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif; font-size:clamp(20px,5vw,26px); font-weight:800; margin-bottom:6px; display:flex; align-items:center; justify-content:center; gap:8px;}
+.quiz-options{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px;}
+@media (max-width:420px){.quiz-options{grid-template-columns:1fr;}}
+.opt-btn{
+  border:2.5px solid #E4D8FF; background:#fff; border-radius:16px; padding:14px 10px;
+  font-weight:700; font-size:14.5px; color:var(--purple); display:flex; align-items:center; gap:8px;
+  box-shadow:0 4px 0 #EDE6FF;
+}
+.opt-letter{width:24px; height:24px; border-radius:50%; background:var(--lilac); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0;}
+.opt-btn.correct{background:linear-gradient(160deg,var(--green),var(--green-deep)); border-color:var(--green-deep); color:#fff;}
+.opt-btn.wrong{background:linear-gradient(160deg,#FF8A65,#E8622E); border-color:#E8622E; color:#fff;}
+.opt-btn.correct .opt-letter, .opt-btn.wrong .opt-letter{background:rgba(255,255,255,.3); color:#fff;}
+.opt-btn:disabled{opacity:.55;}
+
+.quiz-result{text-align:center;}
+.quiz-result .big-emoji{font-size:60px;}
+.quiz-result .score{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif; font-size:44px; font-weight:800; color:var(--pink);}
+.quiz-result p.msg{font-size:15px; color:var(--purple-soft); font-weight:600;}
+
+/* ---------- PROGRESS ---------- */
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:22px;}
+.stat-card{
+  background:#fff; border-radius:20px; padding:16px; text-align:center;
+  box-shadow:var(--shadow); border:3px solid rgba(255,255,255,.7);
+}
+.stat-card .num{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif; font-size:30px; font-weight:800; color:var(--purple);}
+.stat-card .lbl{font-size:12.5px; color:var(--purple-soft); font-weight:700; margin-top:2px;}
+.progress-bar-outer{background:#EDE6FF; border-radius:10px; height:14px; overflow:hidden; margin-top:8px;}
+.progress-bar-inner{height:100%; background:linear-gradient(90deg,var(--green),var(--blue));}
+
+.history-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.history-list li{
+  background:#fff; border-radius:14px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 3px 0 rgba(61,44,91,0.08); font-size:13.5px;
+}
+.history-list .date{color:var(--purple-soft);}
+.history-list .sc{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif; font-weight:800; color:var(--pink); font-size:15px;}
+.empty-note{text-align:center; color:var(--purple-soft); font-size:14px; padding:20px; background:#fff; border-radius:16px;}
+
+.fam-summary{display:flex; gap:14px; justify-content:center; margin-top:6px; flex-wrap:wrap;}
+.fam-chip{padding:8px 16px; border-radius:20px; font-weight:700; font-size:13.5px; display:flex; gap:6px; align-items:center;}
+.fam-chip.known{background:#E3F7E5; color:var(--green-deep);}
+.fam-chip.unknown{background:#FFEAE0; color:#C9531D;}
+
+.reset-row{text-align:center; margin-top:22px;}
+.reset-btn{background:none; border:none; color:var(--purple-soft); font-size:12.5px; text-decoration:underline; font-weight:600;}
+
+/* completion modal */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(61,44,91,0.55); display:none;
+  align-items:center; justify-content:center; z-index:50; padding:20px;
+}
+.modal-overlay.show{display:flex;}
+.modal-box{
+  background:#fff; border-radius:26px; padding:28px 24px; text-align:center; max-width:320px;
+  box-shadow:0 12px 0 rgba(61,44,91,0.2);
+}
+.modal-box .emo{font-size:56px;}
+.modal-box h3{font-size:20px; margin:8px 0 4px;}
+.modal-box p{color:var(--purple-soft); font-size:14px; margin:2px 0 16px;}
+
+footer{text-align:center; padding:20px; font-size:12px; color:var(--purple-soft);}
+
+@media (max-width:480px){
+  .stage-btn .stage-name{font-size:11px;}
+  .stage-dot{width:44px; height:44px; font-size:20px;}
+  .trail-track::before{top:22px;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="title-row">
+    <span class="mascot">🦊</span>
+    <div>
+      <h1 class="display">英語探險：我的家人與朋友</h1>
+      <div class="subtitle">Vocabulary Adventure · Unit 1</div>
+    </div>
+    <div class="ring-badge">
+      <svg width="54" height="54" viewBox="0 0 54 54">
+        <circle class="ring-bg" cx="27" cy="27" r="22"></circle>
+        <circle class="ring-fg" id="ringFg" cx="27" cy="27" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"></circle>
+      </svg>
+      <div class="ring-label" id="ringLabel">0/22</div>
+    </div>
+  </div>
+</header>
+
+<nav class="trail">
+  <div class="trail-track">
+    <button class="stage-btn active" data-stage="learn">
+      <div class="stage-dot">📖</div>
+      <div class="stage-name">學習</div>
+    </button>
+    <button class="stage-btn" data-stage="practice">
+      <div class="stage-dot">🎯</div>
+      <div class="stage-name">練習</div>
+    </button>
+    <button class="stage-btn" data-stage="quiz">
+      <div class="stage-dot">📝</div>
+      <div class="stage-name">測驗</div>
+    </button>
+    <button class="stage-btn" data-stage="progress">
+      <div class="stage-dot">🏆</div>
+      <div class="stage-name">歷程</div>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- LEARN -->
+  <section class="panel active" id="panel-learn">
+    <div class="section-head">
+      <h2>📖 單字學習</h2>
+      <p>點一下卡片翻面，看中文意思和例句；點🔊聽發音</p>
+    </div>
+    <div class="card-grid" id="learnGrid"></div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="panel" id="panel-practice">
+    <div class="section-head">
+      <h2>🎯 反覆練習</h2>
+      <p>選一種練習方式，反覆演練加深記憶</p>
+    </div>
+    <div class="subtabs">
+      <button class="subtab-btn active" data-mode="flash">🔄 字卡複習</button>
+      <button class="subtab-btn" data-mode="match">🧩 配對遊戲</button>
+    </div>
+
+    <div class="practice-mode active" id="mode-flash">
+      <div class="fc-wrap">
+        <div class="fc-progress" id="fcProgress">第 1 / 22 張</div>
+        <div class="fc-card" id="fcCard">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="icon" id="fcIcon">😎</div>
+              <div class="word" id="fcWord">handsome</div>
+              <button class="spk-btn" style="position:static;" id="fcSpkFront">🔊</button>
+              <div style="font-size:11px;color:var(--purple-soft);">點卡片查看中文</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="zh" id="fcZh">英俊的</div>
+              <div class="ex" id="fcEx">He is very handsome.</div>
+              <button class="spk-btn" style="position:static; background:rgba(255,255,255,.3); color:#fff;" id="fcSpkBack">🔊 例句</button>
+            </div>
+          </div>
+        </div>
+        <div class="fam-row">
+          <button class="fam-btn no" id="famNo">😕 不熟悉</button>
+          <button class="fam-btn yes" id="famYes">😀 已熟悉</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn ghost" id="fcShuffle">🔀 重新洗牌</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="practice-mode" id="mode-match">
+      <div class="match-bar">
+        <span>⏱️ <span id="matchTime">0</span>s</span>
+        <span>🔁 步數：<span id="matchMoves">0</span></span>
+        <span>✅ <span id="matchFound">0</span>/8</span>
+      </div>
+      <div class="match-grid" id="matchGrid"></div>
+      <div class="btn-row">
+        <button class="btn blue" id="matchNew">🎲 換一組新題目</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="panel-quiz">
+    <div class="section-head">
+      <h2>📝 學習測驗</h2>
+      <p>檢測你的學習成效，答對可以聽到單字唸法喔！</p>
+    </div>
+
+    <div id="quizSetup" class="quiz-setup">
+      <p style="margin-bottom:14px; color:var(--purple-soft);">準備好了嗎？測驗共 10 題，中英文互相配對選擇！</p>
+      <button class="btn pink" id="quizStart">🚀 開始測驗</button>
+    </div>
+
+    <div id="quizPlay" style="display:none;">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizFill"></div></div>
+      <div class="quiz-q-card">
+        <div class="quiz-q-label" id="quizQNum">第 1 / 10 題</div>
+        <div class="quiz-q-text"><span id="quizQText">handsome</span> <button class="spk-btn" style="position:static;" id="quizSpk">🔊</button></div>
+        <div style="font-size:12.5px;color:var(--purple-soft);" id="quizQHint">請選出正確的中文意思</div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn yellow" id="quizNext" style="display:none;">下一題 ➡️</button>
+      </div>
+    </div>
+
+    <div id="quizResult" class="quiz-result" style="display:none;">
+      <div class="big-emoji" id="resultEmoji">🎉</div>
+      <div class="score"><span id="resultScore">10</span>/10</div>
+      <p class="msg" id="resultMsg">太棒了，你是單字小達人！</p>
+      <div class="btn-row">
+        <button class="btn pink" id="quizRetry">🔄 再測一次</button>
+        <button class="btn ghost" id="quizToProgress">🏆 查看學習歷程</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="panel" id="panel-progress">
+    <div class="section-head">
+      <h2>🏆 學習歷程</h2>
+      <p>記錄你的學習軌跡，繼續加油！</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num" id="statStudied">0/22</div>
+        <div class="lbl">已學習單字</div>
+        <div class="progress-bar-outer"><div class="progress-bar-inner" id="statStudiedBar" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="statQuizCount">0</div>
+        <div class="lbl">測驗次數</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="statBest">–</div>
+        <div class="lbl">最佳成績</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="statAvg">–</div>
+        <div class="lbl">平均分數</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px; margin-bottom:8px;">🔤 字卡熟悉度</h3>
+    <div class="fam-summary" id="famSummary"></div>
+
+    <h3 style="font-size:16px; margin:22px 0 8px;">📜 測驗紀錄（最近 8 次）</h3>
+    <ul class="history-list" id="historyList"></ul>
+
+    <div class="reset-row">
+      <button class="reset-btn" id="resetProgress">清除所有學習紀錄</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>🦊 英語探險 · 為國中生設計的互動單字學習網頁</footer>
+
+<div class="modal-overlay" id="matchModal">
+  <div class="modal-box">
+    <div class="emo">🎉</div>
+    <h3>配對成功！</h3>
+    <p id="matchModalText">用了 12 步、20 秒完成配對！</p>
+    <button class="btn green" id="matchModalClose">太棒了</button>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const WORDS = [
+ {id:1, en:"handsome", pos:"adj.", zh:"英俊的、帥氣的", icon:"😎", exEn:"He is very handsome.", exZh:"他非常英俊。"},
+ {id:2, en:"new", pos:"adj.", zh:"新的", icon:"✨", exEn:"This is my new bag.", exZh:"這是我的新書包。"},
+ {id:3, en:"classmate", pos:"n.", zh:"同班同學", icon:"🧑‍🤝‍🧑", exEn:"She is my classmate.", exZh:"她是我的同班同學。"},
+ {id:4, en:"young", pos:"adj.", zh:"年輕的", icon:"🧒", exEn:"The young girl is smart.", exZh:"那位年輕的女孩很聰明。"},
+ {id:5, en:"woman", pos:"n.", zh:"女人（單數）", icon:"👩", exEn:"The woman is a teacher.", exZh:"這位女士是老師。"},
+ {id:6, en:"women", pos:"n.", zh:"女人（複數）", icon:"👩‍👩‍👧", exEn:"Those women are kind.", exZh:"那些女士都很親切。"},
+ {id:7, en:"too", pos:"adv.", zh:"也；太", icon:"➕", exEn:"I like pizza, too.", exZh:"我也喜歡披薩。"},
+ {id:8, en:"cousin", pos:"n.", zh:"表（堂）兄弟姊妹", icon:"👦", exEn:"My cousin lives in Taipei.", exZh:"我的表哥住在台北。"},
+ {id:9, en:"really", pos:"adv.", zh:"真地；真的嗎", icon:"❗", exEn:"Are you really okay?", exZh:"你真的還好嗎？"},
+ {id:10, en:"I see.", pos:"phr.", zh:"我了解了、原來如此", icon:"💡", exEn:"Oh, I see.", exZh:"喔，我了解了。"},
+ {id:11, en:"singer", pos:"n.", zh:"歌手", icon:"🎤", exEn:"She wants to be a singer.", exZh:"她想成為一位歌手。"},
+ {id:12, en:"office worker", pos:"n.", zh:"上班族", icon:"💼", exEn:"My mom is an office worker.", exZh:"我媽媽是上班族。"},
+ {id:13, en:"police officer", pos:"n.", zh:"警察", icon:"👮", exEn:"The police officer helps us.", exZh:"這位警察幫助我們。"},
+ {id:14, en:"writer", pos:"n.", zh:"作家", icon:"✍️", exEn:"He is a famous writer.", exZh:"他是一位有名的作家。"},
+ {id:15, en:"uncle", pos:"n.", zh:"叔叔、伯伯、舅舅", icon:"👨", exEn:"My uncle is tall.", exZh:"我的叔叔很高。"},
+ {id:16, en:"wife", pos:"n.", zh:"妻子", icon:"👰", exEn:"He loves his wife.", exZh:"他愛他的妻子。"},
+ {id:17, en:"daughter", pos:"n.", zh:"女兒", icon:"👧", exEn:"Their daughter is cute.", exZh:"他們的女兒很可愛。"},
+ {id:18, en:"son", pos:"n.", zh:"兒子", icon:"👦", exEn:"Their son is smart.", exZh:"他們的兒子很聰明。"},
+ {id:19, en:"dear", pos:"adj.", zh:"親愛的", icon:"💌", exEn:"Dear Tom, how are you?", exZh:"親愛的湯姆，你好嗎？"},
+ {id:20, en:"family", pos:"n.", zh:"家庭；家人", icon:"👨‍👩‍👧‍👦", exEn:"I love my family.", exZh:"我愛我的家人。"},
+ {id:21, en:"elementary school", pos:"n.", zh:"小學", icon:"🏫", exEn:"My sister is in elementary school.", exZh:"我妹妹讀小學。"},
+ {id:22, en:"junior high school", pos:"n.", zh:"國中", icon:"🏫", exEn:"I study in junior high school.", exZh:"我在國中讀書。"}
+];
+
+/* ================= STORAGE ================= */
+const STORAGE_KEY = "vocab_adventure_progress_v1";
+let memoryFallback = { studied:{}, familiarity:{}, quizHistory:[] };
+
+function defaultProgress(){ return { studied:{}, familiarity:{}, quizHistory:[] }; }
+
+async function loadProgress(){
+  try{
+    const v = localStorage.getItem(STORAGE_KEY);
+    if(v){ memoryFallback = JSON.parse(v); return memoryFallback; }
+    return defaultProgress();
+  }catch(e){
+    return memoryFallback;
+  }
+}
+async function saveProgress(){
+  memoryFallback = progress;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){ /* fallback silently */ }
+}
+
+let progress = defaultProgress();
+
+/* ================= SOUND ================= */
+let audioCtx = null;
+function getCtx(){
+  if(!audioCtx){ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, start, dur, type='sine', gain=0.18){
+  const ctx = getCtx();
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  g.gain.value = 0;
+  osc.connect(g); g.connect(ctx.destination);
+  const t0 = ctx.currentTime + start;
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(gain, t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.001, t0+dur);
+  osc.start(t0); osc.stop(t0+dur+0.02);
+}
+function sfxFlip(){ tone(520,0,0.12,'triangle',0.12); }
+function sfxCorrect(){ tone(660,0,0.14,'sine',0.16); tone(880,0.12,0.18,'sine',0.16); }
+function sfxWrong(){ tone(200,0,0.25,'sawtooth',0.12); }
+function sfxMatch(){ tone(523,0,0.1,'sine',0.15); tone(659,0.09,0.1,'sine',0.15); tone(784,0.18,0.16,'sine',0.15); }
+function sfxComplete(){ tone(523,0,0.12,'sine',0.16); tone(659,0.12,0.12,'sine',0.16); tone(784,0.24,0.12,'sine',0.16); tone(1047,0.36,0.22,'sine',0.16); }
+
+/* ================= TTS ================= */
+function speak(text, lang='en-US'){
+  try{
+    if(!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = 0.88; u.pitch = 1.03;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ================= NAV ================= */
+const stageBtns = document.querySelectorAll('.stage-btn');
+const panels = document.querySelectorAll('.panel');
+stageBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    stageBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    panels.forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+btn.dataset.stage).classList.add('active');
+    if(btn.dataset.stage === 'progress') renderProgress();
+  });
+});
+
+/* ================= LEARN TAB ================= */
+function renderLearnGrid(){
+  const grid = document.getElementById('learnGrid');
+  grid.innerHTML = '';
+  WORDS.forEach(w=>{
+    const card = document.createElement('div');
+    card.className = 'flip-card' + (progress.studied[w.id] ? ' studied' : '');
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <button class="spk-btn" data-speak="${escapeAttr(w.en)}">🔊</button>
+          <div class="studied-check">✓</div>
+          <div class="icon">${w.icon}</div>
+          <div class="word">${w.en}</div>
+          <div class="pos">${w.pos}</div>
+          <div class="tap-hint">點卡片看中文 →</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="zh">${w.zh}</div>
+          <div class="ex en">${w.exEn}</div>
+          <div class="ex">${w.exZh}</div>
+          <div class="spk-row">
+            <button class="spk-btn" data-speak="${escapeAttr(w.en)}">🔊 單字</button>
+            <button class="spk-btn" data-speak="${escapeAttr(w.exEn)}">🔊 例句</button>
+          </div>
+        </div>
+      </div>`;
+    card.addEventListener('click', (e)=>{
+      if(e.target.closest('.spk-btn')){
+        e.stopPropagation();
+        speak(e.target.closest('.spk-btn').dataset.speak);
+        return;
+      }
+      card.classList.toggle('flipped');
+      sfxFlip();
+      if(card.classList.contains('flipped') && !progress.studied[w.id]){
+        progress.studied[w.id] = true;
+        card.classList.add('studied');
+        saveProgress();
+        updateRing();
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+function escapeAttr(s){ return s.replace(/"/g,'&quot;'); }
+
+function updateRing(){
+  const count = Object.keys(progress.studied).length;
+  const total = WORDS.length;
+  document.getElementById('ringLabel').textContent = count+'/'+total;
+  const circumference = 138.2;
+  const offset = circumference - (count/total)*circumference;
+  document.getElementById('ringFg').style.strokeDashoffset = offset;
+}
+
+/* ================= PRACTICE: FLASHCARD ================= */
+let fcOrder = [];
+let fcIndex = 0;
+
+function shuffleArr(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function initFlash(){
+  fcOrder = shuffleArr(WORDS);
+  fcIndex = 0;
+  renderFlash();
+}
+function renderFlash(){
+  const w = fcOrder[fcIndex];
+  document.getElementById('fcIcon').textContent = w.icon;
+  document.getElementById('fcWord').textContent = w.en;
+  document.getElementById('fcZh').textContent = w.zh;
+  document.getElementById('fcEx').textContent = w.exEn + '　' + w.exZh;
+  document.getElementById('fcProgress').textContent = `第 ${fcIndex+1} / ${fcOrder.length} 張`;
+  document.getElementById('fcCard').classList.remove('flipped');
+}
+document.getElementById('fcCard').addEventListener('click', (e)=>{
+  if(e.target.closest('.spk-btn')) return;
+  document.getElementById('fcCard').classList.toggle('flipped');
+  sfxFlip();
+});
+document.getElementById('fcSpkFront').addEventListener('click',(e)=>{e.stopPropagation(); speak(fcOrder[fcIndex].en);});
+document.getElementById('fcSpkBack').addEventListener('click',(e)=>{e.stopPropagation(); speak(fcOrder[fcIndex].exEn);});
+
+function nextFlash(){
+  fcIndex++;
+  if(fcIndex >= fcOrder.length){ fcOrder = shuffleArr(WORDS); fcIndex = 0; }
+  renderFlash();
+}
+document.getElementById('famNo').addEventListener('click', ()=>{
+  progress.familiarity[fcOrder[fcIndex].id] = 'unknown';
+  saveProgress(); sfxFlip(); nextFlash();
+});
+document.getElementById('famYes').addEventListener('click', ()=>{
+  progress.familiarity[fcOrder[fcIndex].id] = 'known';
+  saveProgress(); sfxCorrect(); nextFlash();
+});
+document.getElementById('fcShuffle').addEventListener('click', initFlash);
+
+/* subtab switching */
+document.querySelectorAll('.subtab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.subtab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.practice-mode').forEach(m=>m.classList.remove('active'));
+    document.getElementById('mode-'+btn.dataset.mode).classList.add('active');
+    if(btn.dataset.mode === 'match') initMatch();
+  });
+});
+
+/* ================= PRACTICE: MATCHING GAME ================= */
+let matchState = { tiles:[], selected:[], found:0, moves:0, timer:null, seconds:0, locked:false };
+
+function initMatch(){
+  clearInterval(matchState.timer);
+  const chosen = shuffleArr(WORDS).slice(0,8);
+  let tiles = [];
+  chosen.forEach(w=>{
+    tiles.push({id:w.id, type:'en', text:w.en, matched:false});
+    tiles.push({id:w.id, type:'zh', text:w.zh, matched:false});
+  });
+  tiles = shuffleArr(tiles);
+  matchState = { tiles, selected:[], found:0, moves:0, timer:null, seconds:0, locked:false };
+  document.getElementById('matchMoves').textContent = '0';
+  document.getElementById('matchFound').textContent = '0';
+  document.getElementById('matchTime').textContent = '0';
+  matchState.timer = setInterval(()=>{
+    matchState.seconds++;
+    document.getElementById('matchTime').textContent = matchState.seconds;
+  },1000);
+  renderMatch();
+}
+function renderMatch(){
+  const grid = document.getElementById('matchGrid');
+  grid.innerHTML = '';
+  matchState.tiles.forEach((t, idx)=>{
+    const el = document.createElement('div');
+    el.className = 'match-tile ' + t.type + (t.matched ? ' matched':'');
+    el.textContent = t.text;
+    el.dataset.idx = idx;
+    if(!t.matched){
+      el.addEventListener('click', ()=>onMatchTileClick(idx));
+    }
+    grid.appendChild(el);
+  });
+}
+function onMatchTileClick(idx){
+  if(matchState.locked) return;
+  const tile = matchState.tiles[idx];
+  if(tile.matched || matchState.selected.includes(idx)) return;
+  matchState.selected.push(idx);
+  const els = document.querySelectorAll('.match-tile');
+  els[idx].classList.add('selected');
+
+  if(matchState.selected.length === 2){
+    matchState.moves++;
+    document.getElementById('matchMoves').textContent = matchState.moves;
+    const [i1,i2] = matchState.selected;
+    const t1 = matchState.tiles[i1], t2 = matchState.tiles[i2];
+    if(t1.id === t2.id && t1.type !== t2.type){
+      matchState.locked = true;
+      setTimeout(()=>{
+        t1.matched = true; t2.matched = true;
+        matchState.found++;
+        document.getElementById('matchFound').textContent = matchState.found;
+        sfxMatch();
+        matchState.selected = [];
+        matchState.locked = false;
+        renderMatch();
+        if(matchState.found === 8){
+          clearInterval(matchState.timer);
+          sfxComplete();
+          document.getElementById('matchModalText').textContent =
+            `用了 ${matchState.moves} 步、${matchState.seconds} 秒完成配對！`;
+          document.getElementById('matchModal').classList.add('show');
+        }
+      }, 350);
+    } else {
+      matchState.locked = true;
+      sfxWrong();
+      els[i1].classList.add('wrong'); els[i2].classList.add('wrong');
+      setTimeout(()=>{
+        els[i1].classList.remove('selected','wrong');
+        els[i2].classList.remove('selected','wrong');
+        matchState.selected = [];
+        matchState.locked = false;
+      }, 500);
+    }
+  }
+}
+document.getElementById('matchNew').addEventListener('click', initMatch);
+document.getElementById('matchModalClose').addEventListener('click', ()=>{
+  document.getElementById('matchModal').classList.remove('show');
+});
+
+/* ================= QUIZ ================= */
+let quiz = { questions:[], index:0, score:0, answered:false };
+
+function buildQuiz(){
+  const pool = shuffleArr(WORDS).slice(0,10);
+  quiz.questions = pool.map(w=>{
+    const direction = Math.random() < 0.5 ? 'en2zh' : 'zh2en';
+    const distractorsPool = WORDS.filter(x=>x.id!==w.id);
+    const distractors = shuffleArr(distractorsPool).slice(0,3);
+    const options = shuffleArr([w, ...distractors]);
+    return { word:w, direction, options };
+  });
+  quiz.index = 0; quiz.score = 0; quiz.answered = false;
+}
+function startQuiz(){
+  buildQuiz();
+  document.getElementById('quizSetup').style.display='none';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizPlay').style.display='block';
+  renderQuizQuestion();
+}
+function renderQuizQuestion(){
+  quiz.answered = false;
+  const q = quiz.questions[quiz.index];
+  document.getElementById('quizQNum').textContent = `第 ${quiz.index+1} / ${quiz.questions.length} 題`;
+  document.getElementById('quizFill').style.width = (quiz.index/quiz.questions.length*100)+'%';
+  const isEn2Zh = q.direction === 'en2zh';
+  document.getElementById('quizQText').textContent = isEn2Zh ? q.word.en : q.word.zh;
+  document.getElementById('quizQHint').textContent = isEn2Zh ? '請選出正確的中文意思' : '請選出正確的英文單字';
+  document.getElementById('quizSpk').onclick = ()=> speak(isEn2Zh ? q.word.en : q.word.exEn, isEn2Zh? 'en-US':'en-US');
+
+  const optsWrap = document.getElementById('quizOptions');
+  optsWrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${isEn2Zh ? opt.zh : opt.en}</span>`;
+    btn.addEventListener('click', ()=> answerQuiz(opt, btn));
+    optsWrap.appendChild(btn);
+  });
+  document.getElementById('quizNext').style.display = 'none';
+}
+function answerQuiz(opt, btnEl){
+  if(quiz.answered) return;
+  quiz.answered = true;
+  const q = quiz.questions[quiz.index];
+  const correct = opt.id === q.word.id;
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    b.disabled = true;
+    const label = b.querySelector('span:last-child').textContent;
+    const isThisCorrect = (q.direction==='en2zh') ? (label === q.word.zh) : (label === q.word.en);
+    if(isThisCorrect) b.classList.add('correct');
+  });
+  if(correct){
+    quiz.score++;
+    sfxCorrect();
+  } else {
+    btnEl.classList.add('wrong');
+    sfxWrong();
+  }
+  speak(q.word.en);
+  document.getElementById('quizNext').style.display = 'inline-block';
+}
+document.getElementById('quizNext').addEventListener('click', ()=>{
+  quiz.index++;
+  if(quiz.index >= quiz.questions.length){ finishQuiz(); }
+  else { renderQuizQuestion(); }
+});
+function finishQuiz(){
+  document.getElementById('quizFill').style.width = '100%';
+  document.getElementById('quizPlay').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  const total = quiz.questions.length;
+  document.getElementById('resultScore').textContent = quiz.score;
+  document.querySelector('#quizResult .score').innerHTML = `<span id="resultScore">${quiz.score}</span>/${total}`;
+  let emo = '🙂', msg = '再多練習幾次，你會更進步！';
+  const pct = quiz.score/total;
+  if(pct === 1){ emo='🏆'; msg='滿分！你是單字小達人！'; }
+  else if(pct >= 0.8){ emo='🎉'; msg='太棒了，表現非常好！'; }
+  else if(pct >= 0.6){ emo='😄'; msg='不錯喔，繼續加油！'; }
+  else { emo='💪'; msg='沒關係，多練習幾次就會進步！'; }
+  document.getElementById('resultEmoji').textContent = emo;
+  document.getElementById('resultMsg').textContent = msg;
+  sfxComplete();
+
+  progress.quizHistory.push({ date: new Date().toISOString(), score: quiz.score, total });
+  if(progress.quizHistory.length > 30) progress.quizHistory = progress.quizHistory.slice(-30);
+  saveProgress();
+}
+document.getElementById('quizStart').addEventListener('click', startQuiz);
+document.getElementById('quizRetry').addEventListener('click', startQuiz);
+document.getElementById('quizToProgress').addEventListener('click', ()=>{
+  document.querySelector('.stage-btn[data-stage="progress"]').click();
+});
+
+/* ================= PROGRESS TAB ================= */
+function renderProgress(){
+  const studiedCount = Object.keys(progress.studied).length;
+  const total = WORDS.length;
+  document.getElementById('statStudied').textContent = studiedCount+'/'+total;
+  document.getElementById('statStudiedBar').style.width = (studiedCount/total*100)+'%';
+
+  const history = progress.quizHistory || [];
+  document.getElementById('statQuizCount').textContent = history.length;
+  if(history.length){
+    const best = Math.max(...history.map(h=>h.score/h.total));
+    const avg = history.reduce((s,h)=>s+h.score/h.total,0)/history.length;
+    document.getElementById('statBest').textContent = Math.round(best*100)+'%';
+    document.getElementById('statAvg').textContent = Math.round(avg*100)+'%';
+  } else {
+    document.getElementById('statBest').textContent = '–';
+    document.getElementById('statAvg').textContent = '–';
+  }
+
+  const fam = progress.familiarity || {};
+  const knownCount = Object.values(fam).filter(v=>v==='known').length;
+  const unknownCount = Object.values(fam).filter(v=>v==='unknown').length;
+  document.getElementById('famSummary').innerHTML = `
+    <span class="fam-chip known">😀 已熟悉 ${knownCount} 個</span>
+    <span class="fam-chip unknown">😕 待加強 ${unknownCount} 個</span>
+    <span class="fam-chip" style="background:#F1EBFF;color:var(--purple-soft);">⚪ 尚未練習 ${total - knownCount - unknownCount} 個</span>
+  `;
+
+  const listEl = document.getElementById('historyList');
+  if(!history.length){
+    listEl.innerHTML = '<div class="empty-note">還沒有測驗紀錄，去「測驗」單元挑戰看看吧！</div>';
+  } else {
+    const recent = history.slice(-8).reverse();
+    listEl.innerHTML = recent.map(h=>{
+      const d = new Date(h.date);
+      const dateStr = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      return `<li><span class="date">${dateStr}</span><span class="sc">${h.score}/${h.total}</span></li>`;
+    }).join('');
+  }
+}
+document.getElementById('resetProgress').addEventListener('click', async ()=>{
+  if(confirm('確定要清除所有學習紀錄嗎？此動作無法復原。')){
+    progress = defaultProgress();
+    await saveProgress();
+    renderLearnGrid();
+    updateRing();
+    renderProgress();
+  }
+});
+
+/* ================= INIT ================= */
+(async function init(){
+  progress = await loadProgress();
+  renderLearnGrid();
+  updateRing();
+  initFlash();
+  initMatch();
+  renderProgress();
+})();
+</script>
+</body>
+</html>

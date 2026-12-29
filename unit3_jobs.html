@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英語探險：職業與人物</title>
+<style>
+:root{--y:#FFC93C;--b:#4EC5F1;--p:#FF6F91;--g:#6BCB77;--t:#3D2C5B;--s:#7A6A9E;--bg:#FFF9EC;--c:#fff;--l:#F1EBFF;--bd:#E4D8FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a38;--c:#33264d;--t:#fff4e0;--s:#c4b6e6;--l:#3f3060;--bd:#5a4784}}
+:root[data-theme="dark"]{--bg:#241a38;--c:#33264d;--t:#fff4e0;--s:#c4b6e6;--l:#3f3060;--bd:#5a4784}
+*{box-sizing:border-box}
+html,body{margin:0;height:auto}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+body{background:var(--bg);color:var(--t);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;font-size:17px;max-width:900px;margin:0 auto;padding:12px 14px 50px}
+h1,h2,.d{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif,sans-serif}
+button{font-family:inherit;cursor:pointer}
+header{text-align:center;padding:8px 0}
+h1{font-size:clamp(21px,5vw,30px);margin:0;font-weight:800}
+.sub{color:var(--s);font-size:14px}
+nav{display:flex;gap:8px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+nav button{flex:1;border:3px solid var(--bd);background:var(--c);color:var(--t);border-radius:16px;padding:8px 2px;font-weight:700;font-size:15px;min-height:52px}
+nav button.on{background:var(--y);border-color:#F5A700;color:#3D2C5B;box-shadow:0 4px 0 #F5A70055}
+.pn{display:none}.pn.on{display:block}
+.hd{text-align:center;margin-bottom:14px}.hd p{margin:2px 0;color:var(--s);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--c);border-radius:22px;padding:14px 10px;text-align:center;border:3px solid var(--bd);box-shadow:0 5px 0 var(--bd);position:relative;cursor:pointer;min-height:200px;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card.done{border-color:var(--g)}
+.card.done::after{content:"✓";position:absolute;top:6px;right:8px;background:var(--g);color:#fff;width:22px;height:22px;border-radius:50%;font-size:14px;line-height:22px}
+.ic{font-size:44px}.w{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif;font-weight:800;font-size:20px}
+.pos{font-size:12px;background:var(--l);border-radius:10px;padding:1px 8px;color:var(--s)}
+.zh{font-size:19px;font-weight:900;color:var(--p);margin-top:6px}
+.ex{font-size:14px;line-height:1.5;margin-top:6px}.ex b{display:block}
+.det{display:none}.card.open .det{display:block}.card.open .hint{display:none}
+.hint{font-size:12px;color:var(--s);margin-top:8px}
+.sp{border:none;background:var(--l);color:var(--t);border-radius:20px;padding:6px 12px;font-size:14px;margin:4px 2px;min-height:34px;font-weight:700}
+.btn{border:none;border-radius:16px;padding:12px 20px;font-weight:800;font-size:16px;color:#fff;box-shadow:0 5px 0 #0002;background:var(--p)}
+.btn.b{background:var(--b)}.btn.g{background:var(--g)}.btn.y{background:var(--y);color:#3D2C5B}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0002}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tabs2{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.tabs2 button{border:2px solid var(--bd);background:var(--c);color:var(--t);border-radius:20px;padding:8px 16px;font-weight:700;font-size:15px}
+.tabs2 button.on{background:var(--t);color:var(--bg)}
+.pm{display:none}.pm.on{display:block}
+.fc{max-width:340px;margin:0 auto;background:var(--c);border:3px solid var(--bd);border-radius:26px;box-shadow:0 8px 0 var(--bd);padding:26px 16px;text-align:center;min-height:230px;cursor:pointer}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+.tile{min-height:72px;border-radius:14px;background:var(--c);border:3px solid var(--bd);color:var(--t);font-weight:700;font-size:15px;padding:6px}
+.tile.sel{border-color:#F5A700;background:#FFF3CF;color:#3D2C5B}.tile.ok{background:var(--g);color:#fff;border-color:var(--g)}
+.tile.bad{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bar{height:12px;background:var(--l);border-radius:8px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--y));width:0;transition:width .3s}
+.q{background:var(--c);border-radius:24px;padding:22px 16px;text-align:center;border:3px solid var(--bd)}
+.qt{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif;font-size:clamp(22px,6vw,28px);font-weight:800}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:440px){.opts{grid-template-columns:1fr}}
+.opt{border:3px solid var(--bd);background:var(--c);color:var(--t);border-radius:16px;padding:14px 8px;font-weight:700;font-size:16px;min-height:56px}
+.opt.ok{background:var(--g);color:#fff;border-color:var(--g)}.opt.no{background:#E8622E;color:#fff;border-color:#E8622E}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--c);border:3px solid var(--bd);border-radius:20px;padding:14px;text-align:center}.st b{display:block;font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif;font-size:30px}.st span{font-size:13px;color:var(--s)}
+ul{list-style:none;padding:0;margin:0}li{background:var(--c);border-radius:14px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;font-size:15px}
+.big{font-size:60px}.sc{font-family:'Arial Rounded MT Bold','Microsoft JhengHei','PingFang TC',sans-serif;font-size:46px;font-weight:800;color:var(--p)}
+.rs{background:none;border:none;color:var(--s);text-decoration:underline;font-size:13px;margin-top:14px}
+</style></head><body>
+<header><div class="ic">🧑‍💼</div><h1>英語探險：職業與人物</h1><div class="sub">Vocabulary Adventure · Unit 3　已學習 <b id="cnt">0</b>/<span id="tot"></span></div></header>
+<nav id="nav"><button class="on" data-p="learn">📖 學習</button><button data-p="prac">🎯 練習</button><button data-p="quiz">📝 測驗</button><button data-p="hist">🏆 歷程</button></nav>
+
+<section class="pn on" id="learn"><div class="hd"><h2 style="margin:0">📖 單字學習</h2><p>點卡片看中文與例句，按 🔊 聽發音</p></div><div class="grid" id="lg"></div></section>
+
+<section class="pn" id="prac"><div class="tabs2"><button class="on" data-m="fl">🔄 字卡複習</button><button data-m="mt">🧩 配對遊戲</button></div>
+<div class="pm on" id="fl"><div class="sub" style="text-align:center;margin-bottom:8px" id="fcn"></div><div class="fc" id="fc"></div>
+<div class="row"><button class="btn" id="no">😕 不熟</button><button class="btn g" id="yes">😀 熟悉</button></div>
+<div class="row"><button class="btn y" id="fsp">🔊 單字</button><button class="btn b" id="fse">🔊 例句</button></div></div>
+<div class="pm" id="mt"><div class="sub" style="text-align:center;margin-bottom:8px">⏱️ <span id="mtime">0</span> 秒　🔁 <span id="mmv">0</span> 步　✅ <span id="mf">0</span>/8　（點英文會發音）</div><div class="mg" id="mg"></div><div class="row"><button class="btn b" id="mnew">🎲 換一組</button></div></div></section>
+
+<section class="pn" id="quiz"><div id="qs" style="text-align:center"><div class="hd"><h2 style="margin:0">📝 學習測驗</h2><p>共 10 題，中英互相選擇</p></div><button class="btn" id="qgo">🚀 開始測驗</button></div>
+<div id="qp" style="display:none"><div class="bar"><i id="qf"></i></div><div class="q"><div class="sub" id="qn"></div><div class="qt"><span id="qt"></span> <button class="sp" id="qsp">🔊</button></div><div class="sub" id="qh"></div><div class="opts" id="qo"></div></div><div class="row"><button class="btn y" id="qnx" style="display:none">下一題 ➡️</button></div></div>
+<div id="qr" style="display:none;text-align:center"><div class="big" id="re"></div><div class="sc" id="rs"></div><p id="rm" style="color:var(--s)"></p><div class="row"><button class="btn" id="qag">🔄 再測一次</button></div></div></section>
+
+<section class="pn" id="hist"><div class="hd"><h2 style="margin:0">🏆 學習歷程</h2><p>記錄保存在這台裝置的瀏覽器中</p></div>
+<div class="stats"><div class="st"><b id="s1">0</b><span>已學習單字</span></div><div class="st"><b id="s2">0</b><span>測驗次數</span></div><div class="st"><b id="s3">–</b><span>最佳成績</span></div><div class="st"><b id="s4">–</b><span>已熟悉字卡</span></div></div>
+<h3>📜 測驗紀錄（最近 8 次）</h3><ul id="hl"></ul><div style="text-align:center"><button class="rs" id="rst">清除學習紀錄</button></div></section>
+
+<script>
+const W=[["accountant","n.","會計師","🧮","The accountant checks the numbers.","會計師檢查數字。"],["addict","n.","上癮者","🚬","He is a game addict.","他沉迷於電玩。"],["adviser","n.","顧問；導師","🧑‍🏫","My adviser gave me good advice.","我的導師給了我好建議。"],["agent","n.","經紀人；代理人","🕴️","The agent helps the singer.","經紀人幫助那位歌手。"],["amateur","n./adj.","業餘愛好者","🎨","He is an amateur photographer.","他是業餘攝影師。"],["ambassador","n.","大使","🎖️","The ambassador visited Taiwan.","大使拜訪了台灣。"],["ancestor","n.","祖先","🌳","My ancestors came from China.","我的祖先來自中國。"],["applicant","n.","申請人","📝","Each applicant must fill in a form.","每位申請人都要填表。"],["assistant","n.","助理","🤝","She is my assistant.","她是我的助理。"],["athlete","n.","運動員","🏃","The athlete runs every day.","這位運動員每天跑步。"],["athletic","adj.","運動的；體格健壯的","💪","He is tall and athletic.","他又高又健壯。"],["banker","n.","銀行家；銀行員","🏦","The banker works at a bank.","銀行員在銀行工作。"],["beggar","n.","乞丐","🥣","The beggar asked for food.","乞丐討食物。"],["bride","n.","新娘","👰","The bride wears a white dress.","新娘穿著白色禮服。"],["bridegroom","n.","新郎","🤵","The bridegroom smiled happily.","新郎開心地微笑。"],["burglar","n.","竊賊","🦹","A burglar broke into the house.","竊賊闖進了房子。"],["candidate","n.","候選人","🗳️","The candidate gave a speech.","候選人發表了演說。"],["capitalist","n.","資本家","💰","The capitalist owns many shops.","那位資本家擁有許多店。"],["captain","n.","隊長；船長","🧑‍✈️","Our captain is very brave.","我們的隊長非常勇敢。"],["carpenter","n.","木匠","🪚","The carpenter made a table.","木匠做了一張桌子。"],["carrier","n.","運送者；搬運工","📦","The carrier brought a box.","搬運工送來一個箱子。"],["champion","n.","冠軍","🏆","She is the swimming champion.","她是游泳冠軍。"],["citizen","n.","公民；市民","🪪","Every citizen should follow the law.","每位公民都應該守法。"],["civilian","n.","平民","🚶","Civilians are not soldiers.","平民不是軍人。"],["cleaner","n.","清潔工","🧹","The cleaner sweeps the street.","清潔工掃街道。"],["client","n.","客戶","💼","The client likes our plan.","客戶喜歡我們的計畫。"],["clown","n.","小丑","🤡","The clown made us laugh.","小丑逗我們笑。"],["coach","n.","教練","📋","Our coach is strict.","我們的教練很嚴格。"],["colleague","n.","同事","👥","My colleague helped me.","我的同事幫了我。"],["commander","n.","指揮官","🪖","The commander gave an order.","指揮官下達了命令。"],["competitor","n.","競爭者；對手","🥊","He is my strong competitor.","他是我的強勁對手。"],["composer","n.","作曲家","🎼","The composer wrote a song.","作曲家寫了一首歌。"],["conductor","n.","指揮家；車掌","🎶","The conductor lifts his hands.","指揮家舉起雙手。"],["consultant","n.","顧問","🧑‍💼","The consultant gave us advice.","顧問給了我們建議。"],["consumer","n.","消費者","🛒","Consumers want cheap products.","消費者想要便宜的商品。"],["controller","n.","管制員；控制者","🎛️","The air traffic controller is busy.","空中交通管制員很忙。"],["coward","n.","膽小鬼","🐔","Don't be a coward.","不要當膽小鬼。"],["creator","n.","創作者；創造者","🖌️","The creator made a new game.","創作者做了一款新遊戲。"],["criminal","n.","罪犯","🚔","The police caught the criminal.","警察抓到了罪犯。"],["critic","n.","評論家","📰","The critic liked the movie.","評論家喜歡這部電影。"],["dealer","n.","商人；經銷商","🚗","The car dealer sold me a bike.","汽車經銷商賣我一輛腳踏車。"],["designer","n.","設計師","📐","She is a fashion designer.","她是時裝設計師。"],["detective","n.","偵探","🕵️","The detective found a clue.","偵探找到了線索。"],["diplomat","n.","外交官","🌐","The diplomat speaks three languages.","外交官會說三種語言。"],["economist","n.","經濟學家","📈","The economist talks about money.","經濟學家談論金錢。"],["editor","n.","編輯","📚","The editor checks every page.","編輯檢查每一頁。"],["embassy","n.","大使館","🏛️","The embassy is in Taipei.","大使館在台北。"]];
+
+const K="vocab_unit3_v1";let P={st:{},fam:{},hs:[]};
+try{const x=localStorage.getItem(K);if(x)P=JSON.parse(x)}catch(e){}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}};
+const $=i=>document.getElementById(i),sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let ac;function tn(f,s,d,t='sine'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),z=ac.currentTime+s;o.type=t;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.001,z);g.gain.linearRampToValueAtTime(.16,z+.02);g.gain.exponentialRampToValueAtTime(.001,z+d);o.start(z);o.stop(z+d+.05)}catch(e){}}
+const ok=()=>{tn(660,0,.14);tn(880,.12,.18)},bad=()=>tn(200,0,.25,'sawtooth'),fl=()=>tn(520,0,.1,'triangle'),win=()=>[523,659,784,1047].forEach((f,i)=>tn(f,i*.12,.2));
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pn').forEach(x=>x.classList.toggle('on',x.id===b.dataset.p));if(b.dataset.p=='hist')rh();if(b.dataset.p=='prac'&&$('mg').children.length==0)mi()};
+document.querySelector('.tabs2').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs2 button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pm').forEach(x=>x.classList.toggle('on',x.id===b.dataset.m));if(b.dataset.m=='mt')mi()};
+function cnt(){$('cnt').textContent=Object.keys(P.st).length}
+function rl(){$('lg').innerHTML='';W.forEach((w,i)=>{const c=document.createElement('div');c.className='card'+(P.st[i]?' done':'');c.innerHTML=`<div class="ic">${w[3]}</div><div class="w">${w[0]}</div><span class="pos">${w[1]}</span><div class="hint">點一下看中文 👆</div><div class="det"><div class="zh">${w[2]}</div><div class="ex"><b>${w[4]}</b>${w[5]}</div><button class="sp" data-t="${w[0]}">🔊 單字</button><button class="sp" data-t="${w[4]}">🔊 例句</button></div>`;c.onclick=e=>{const s=e.target.closest('.sp');if(s){say(s.dataset.t);return}c.classList.toggle('open');fl();if(c.classList.contains('open')){say(w[0]);if(!P.st[i]){P.st[i]=1;c.classList.add('done');sv();cnt()}}};$('lg').appendChild(c)})}
+let fo=[],fi=0,fb=false;
+function fr(){const w=W[fo[fi]];fb=false;$('fcn').textContent=`第 ${fi+1} / ${fo.length} 張`;$('fc').innerHTML=`<div class="ic">${w[3]}</div><div class="w" style="font-size:26px">${w[0]}</div><div class="hint">點卡片看中文</div>`}
+$('fc').onclick=()=>{const w=W[fo[fi]];fb=!fb;fl();$('fc').innerHTML=fb?`<div class="zh" style="font-size:24px">${w[2]}</div><div class="ex"><b>${w[4]}</b>${w[5]}</div>`:`<div class="ic">${w[3]}</div><div class="w" style="font-size:26px">${w[0]}</div>`};
+const nx=()=>{fi++;if(fi>=fo.length){fo=sh([...W.keys()]);fi=0}fr()};
+$('yes').onclick=()=>{P.fam[fo[fi]]=1;sv();ok();nx()};$('no').onclick=()=>{P.fam[fo[fi]]=0;sv();fl();nx()};
+$('fsp').onclick=()=>say(W[fo[fi]][0]);$('fse').onclick=()=>say(W[fo[fi]][4]);
+let M;
+function mi(){clearInterval(M&&M.t);const ch=sh([...W.keys()]).slice(0,8);let ts=[];ch.forEach(i=>{ts.push({i,k:'e',x:W[i][0]},{i,k:'z',x:W[i][2]})});M={ts:sh(ts),sel:[],f:0,m:0,s:0,lock:false};M.t=setInterval(()=>{M.s++;$('mtime').textContent=M.s},1000);$('mmv').textContent=0;$('mf').textContent=0;$('mtime').textContent=0;mr()}
+function mr(){$('mg').innerHTML='';M.ts.forEach((t,n)=>{const b=document.createElement('button');b.className='tile'+(t.d?' ok':'')+(M.sel.includes(n)?' sel':'');b.textContent=t.x;if(!t.d)b.onclick=()=>mc(n,b);$('mg').appendChild(b)})}
+function mc(n,b){if(M.lock||M.sel.includes(n))return;const t=M.ts[n];if(t.k=='e')say(t.x);M.sel.push(n);b.classList.add('sel');if(M.sel.length<2)return;M.m++;$('mmv').textContent=M.m;const[a,c]=M.sel.map(k=>M.ts[k]),bs=document.querySelectorAll('.tile');if(a.i==c.i&&a.k!=c.k){a.d=c.d=1;M.f++;M.sel=[];$('mf').textContent=M.f;ok();mr();if(M.f==8){clearInterval(M.t);win();setTimeout(()=>alert(`🎉 配對成功！用了 ${M.m} 步、${M.s} 秒`),300)}}else{M.lock=true;bad();M.sel.forEach(k=>bs[k].classList.add('bad'));setTimeout(()=>{M.sel=[];M.lock=false;mr()},500)}}
+let Q;
+function qs(){Q={q:sh([...W.keys()]).slice(0,10).map(i=>({i,d:Math.random()<.5,o:sh([i,...sh([...W.keys()].filter(x=>x!=i)).slice(0,3)])})),n:0,s:0,a:false};$('qs').style.display='none';$('qr').style.display='none';$('qp').style.display='block';qr()}
+function qr(){const q=Q.q[Q.n],w=W[q.i];Q.a=false;$('qn').textContent=`第 ${Q.n+1} / 10 題`;$('qf').style.width=Q.n*10+'%';$('qt').textContent=q.d?w[0]:w[2];$('qh').textContent=q.d?'請選出正確的中文意思':'請選出正確的英文單字';$('qsp').onclick=()=>say(w[0]);$('qo').innerHTML='';q.o.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=q.d?W[o][2]:W[o][0];b.onclick=()=>{if(Q.a)return;Q.a=true;document.querySelectorAll('.opt').forEach((e,k)=>{e.disabled=true;if(q.o[k]==q.i)e.classList.add('ok')});if(o==q.i){Q.s++;ok()}else{b.classList.add('no');bad()}say(w[0]);$('qnx').style.display='inline-block'};$('qo').appendChild(b)});$('qnx').style.display='none'}
+$('qnx').onclick=()=>{Q.n++;if(Q.n>=10)qe();else qr()};
+function qe(){$('qp').style.display='none';$('qr').style.display='block';const s=Q.s;$('rs').textContent=s+'/10';$('re').textContent=s==10?'🏆':s>=8?'🎉':s>=6?'😄':'💪';$('rm').textContent=s==10?'滿分！你是單字小達人！':s>=8?'太棒了，表現非常好！':s>=6?'不錯喔，繼續加油！':'沒關係，多練習幾次就會進步！';win();P.hs.push({d:Date.now(),s});P.hs=P.hs.slice(-30);sv()}
+$('qgo').onclick=qs;$('qag').onclick=qs;
+function rh(){$('s1').textContent=Object.keys(P.st).length+'/'+W.length;$('s2').textContent=P.hs.length;$('s3').textContent=P.hs.length?Math.max(...P.hs.map(h=>h.s))*10+'%':'–';$('s4').textContent=Object.values(P.fam).filter(v=>v).length;$('hl').innerHTML=P.hs.length?P.hs.slice(-8).reverse().map(h=>{const d=new Date(h.d);return`<li><span>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span><b>${h.s}/10</b></li>`}).join(''):'<li>還沒有測驗紀錄，去挑戰看看吧！</li>'}
+$('rst').onclick=()=>{if(confirm('確定清除所有學習紀錄？')){P={st:{},fam:{},hs:[]};sv();rl();cnt();rh()}};
+$('tot').textContent=W.length;fo=sh([...W.keys()]);fr();rl();cnt();
+</script></body></html>
